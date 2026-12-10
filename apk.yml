@@ -1,0 +1,410 @@
+name: Fabriquer APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Creer le projet
+        run: |
+          mkdir -p app/src/main/java/com/monlien/app app/src/main/res/drawable app/src/main/res/drawable-anydpi-v26 app/src/main/res/values
+          echo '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' | base64 -d > app/emo.p12
+
+          cat > settings.gradle <<'EOF'
+          pluginManagement {
+              repositories { google(); mavenCentral(); gradlePluginPortal() }
+          }
+          dependencyResolutionManagement {
+              repositories { google(); mavenCentral() }
+          }
+          rootProject.name = 'MonLien'
+          include ':app'
+          EOF
+
+          cat > app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.5.2' }
+          android {
+              namespace 'com.monlien.app'
+              compileSdk 34
+              defaultConfig {
+                  applicationId 'com.monlien.app'
+                  minSdk 23
+                  targetSdk 34
+                  versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger() + 1)
+                  versionName '2.0'
+              }
+              signingConfigs {
+                  debug {
+                      storeFile file('emo.p12')
+                      storePassword 'android'
+                      keyAlias 'emo'
+                      keyPassword 'android'
+                  }
+              }
+          }
+          EOF
+
+          cat > app/src/main/AndroidManifest.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+              <application
+                  android:label="EMO"
+                  android:icon="@drawable/logo"
+                  android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:configChanges="orientation|screenSize|keyboardHidden">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          cat > app/src/main/res/drawable/logo.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+          <path android:fillColor="#123D2B" android:pathData="M0,0H108V108H0Z" />
+          <path android:pathData="M38,44 H27 V64 H38 M27,54 H36" android:strokeColor="#FFFFFF" android:strokeWidth="4.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+          <path android:pathData="M45,64 V44 L53,56 L61,44 V64" android:strokeColor="#FFFFFF" android:strokeWidth="4.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+          <path android:pathData="M75,44 a8,10 0 1,0 0.1,0 Z" android:strokeColor="#FFFFFF" android:strokeWidth="4.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+          </vector>
+          EOF
+
+          cat > app/src/main/res/drawable/logo_avant.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+          <path android:pathData="M38,44 H27 V64 H38 M27,54 H36" android:strokeColor="#FFFFFF" android:strokeWidth="4.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+          <path android:pathData="M45,64 V44 L53,56 L61,44 V64" android:strokeColor="#FFFFFF" android:strokeWidth="4.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+          <path android:pathData="M75,44 a8,10 0 1,0 0.1,0 Z" android:strokeColor="#FFFFFF" android:strokeWidth="4.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+          </vector>
+          EOF
+
+          cat > app/src/main/res/drawable-anydpi-v26/logo.xml <<'EOF'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+          <background android:drawable="@color/vert" />
+          <foreground android:drawable="@drawable/logo_avant" />
+          </adaptive-icon>
+          EOF
+
+          cat > app/src/main/res/values/couleurs.xml <<'EOF'
+          <resources><color name="vert">#123D2B</color></resources>
+          EOF
+
+          cat > app/src/main/java/com/monlien/app/MainActivity.java <<'EOF'
+          package com.monlien.app;
+
+          import android.app.Activity;
+          import android.app.AlertDialog;
+          import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.graphics.Color;
+          import android.net.ConnectivityManager;
+          import android.net.Network;
+          import android.net.NetworkCapabilities;
+          import android.net.Uri;
+          import android.os.Bundle;
+          import android.view.Gravity;
+          import android.view.Menu;
+          import android.view.View;
+          import android.webkit.WebChromeClient;
+          import android.webkit.WebResourceError;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+          import android.widget.EditText;
+          import android.widget.FrameLayout;
+          import android.widget.ImageView;
+          import android.widget.LinearLayout;
+          import android.widget.PopupMenu;
+          import android.widget.TextView;
+          import android.widget.Toast;
+          import java.util.ArrayList;
+          import java.util.List;
+
+          public class MainActivity extends Activity {
+              private static final String DEFAUT = "EMO Business\thttps://kajeamamnta.github.io/emo-boutiques-2/";
+              private static final int VERT = Color.parseColor("#123D2B");
+              private SharedPreferences prefs;
+              private WebView web;
+              private TextView message;
+              private boolean viderHistorique;
+
+              @Override
+              protected void onCreate(Bundle state) {
+                  super.onCreate(state);
+                  prefs = getSharedPreferences("reglages", MODE_PRIVATE);
+                  getWindow().setStatusBarColor(VERT);
+
+                  LinearLayout racine = new LinearLayout(this);
+                  racine.setOrientation(LinearLayout.VERTICAL);
+
+                  LinearLayout barre = new LinearLayout(this);
+                  barre.setBackgroundColor(VERT);
+                  barre.setGravity(Gravity.CENTER_VERTICAL);
+                  ImageView logo = new ImageView(this);
+                  logo.setImageResource(R.drawable.logo_avant);
+                  barre.addView(logo, new LinearLayout.LayoutParams(dp(56), dp(56)));
+                  barre.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+                  TextView reglages = new TextView(this);
+                  reglages.setText("⚙");
+                  reglages.setTextSize(28);
+                  reglages.setTextColor(Color.WHITE);
+                  reglages.setGravity(Gravity.CENTER);
+                  reglages.setContentDescription("Réglages");
+                  reglages.setOnClickListener(v -> menu(v));
+                  barre.addView(reglages, new LinearLayout.LayoutParams(dp(56), dp(56)));
+                  racine.addView(barre);
+
+                  FrameLayout zone = new FrameLayout(this);
+                  web = new WebView(this);
+                  web.getSettings().setJavaScriptEnabled(true);
+                  web.getSettings().setDomStorageEnabled(true);
+                  // Permet les boîtes alert() et confirm() du site
+                  web.setWebChromeClient(new WebChromeClient());
+                  web.setWebViewClient(new WebViewClient() {
+                      @Override
+                      public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                          Uri u = r.getUrl();
+                          String s = u.getScheme();
+                          String h = u.getHost();
+                          boolean pageWeb = "http".equals(s) || "https".equals(s);
+                          if (pageWeb && !"wa.me".equals(h) && !"api.whatsapp.com".equals(h)) return false;
+                          ouvrirAilleurs(u);
+                          return true;
+                      }
+
+                      @Override
+                      public void onPageFinished(WebView v, String url) {
+                          if (viderHistorique && !"about:blank".equals(url)) {
+                              v.clearHistory();
+                              viderHistorique = false;
+                          }
+                      }
+
+                      @Override
+                      public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
+                          if (r.isForMainFrame()) afficher("Impossible d'ouvrir la page.\n⚙ puis Actualiser.");
+                      }
+                  });
+                  message = new TextView(this);
+                  message.setGravity(Gravity.CENTER);
+                  message.setTextSize(18);
+                  zone.addView(web);
+                  zone.addView(message);
+                  racine.addView(zone, new LinearLayout.LayoutParams(-1, 0, 1));
+
+                  setContentView(racine);
+                  charger();
+              }
+
+              private int dp(int v) {
+                  return Math.round(v * getResources().getDisplayMetrics().density);
+              }
+
+              private void menu(View ancre) {
+                  PopupMenu m = new PopupMenu(this, ancre);
+                  String[] choix = {"Ajouter un lien", "Mes liens", "Supprimer un lien", "Actualiser",
+                          "Partager le lien", "Ouvrir dans le navigateur", "Vider le cache", "À propos"};
+                  for (int i = 0; i < choix.length; i++) m.getMenu().add(Menu.NONE, i, i, choix[i]);
+                  m.setOnMenuItemClickListener(item -> {
+                      switch (item.getItemId()) {
+                          case 0: ajouter(); break;
+                          case 1: choisir(); break;
+                          case 2: supprimer(); break;
+                          case 3: charger(); break;
+                          case 4: partager(); break;
+                          case 5: if (!actif().isEmpty()) ouvrirAilleurs(Uri.parse(actif())); break;
+                          case 6: web.clearCache(true); toast("Cache vidé"); charger(); break;
+                          default:
+                              new AlertDialog.Builder(this).setTitle("EMO")
+                                      .setMessage("Version 2.0\nLien actuel :\n" + actif())
+                                      .setPositiveButton("OK", null).show();
+                      }
+                      return true;
+                  });
+                  m.show();
+              }
+
+              // Chaque lien est enregistré sous la forme : nom <tabulation> adresse
+              private List<String> liens() {
+                  List<String> liste = new ArrayList<>();
+                  for (String l : prefs.getString("liens", DEFAUT).split("\n")) {
+                      if (l.contains("\t")) liste.add(l);
+                  }
+                  return liste;
+              }
+
+              private String[] noms(List<String> liste) {
+                  String[] n = new String[liste.size()];
+                  for (int i = 0; i < n.length; i++) n[i] = liste.get(i).split("\t")[0];
+                  return n;
+              }
+
+              private String adresse(String ligne) {
+                  return ligne.substring(ligne.indexOf('\t') + 1);
+              }
+
+              private String actif() {
+                  List<String> liste = liens();
+                  if (liste.isEmpty()) return "";
+                  String a = prefs.getString("actif", "");
+                  for (String l : liste) if (adresse(l).equals(a)) return a;
+                  return adresse(liste.get(0));
+              }
+
+              private void enregistrer(List<String> liste, String nouveauActif) {
+                  prefs.edit().putString("liens", String.join("\n", liste))
+                          .putString("actif", nouveauActif).apply();
+              }
+
+              private EditText champ(String indication) {
+                  EditText e = new EditText(this);
+                  e.setSingleLine(true);
+                  e.setHint(indication);
+                  return e;
+              }
+
+              private void ajouter() {
+                  EditText nom = champ("Nom (ex. Boutique 2)");
+                  EditText url = champ("https://...");
+                  LinearLayout boite = new LinearLayout(this);
+                  boite.setOrientation(LinearLayout.VERTICAL);
+                  boite.setPadding(dp(20), 0, dp(20), 0);
+                  boite.addView(nom);
+                  boite.addView(url);
+                  new AlertDialog.Builder(this)
+                          .setTitle("Ajouter un lien")
+                          .setView(boite)
+                          .setPositiveButton("Enregistrer", (d, w) -> {
+                              String u = url.getText().toString().trim();
+                              if (u.isEmpty() || u.contains(" ")) {
+                                  toast("Adresse non valide");
+                                  return;
+                              }
+                              if (u.startsWith("http://")) u = u.substring(7);
+                              if (!u.startsWith("https://")) u = "https://" + u;
+                              String n = nom.getText().toString().trim().replace('\t', ' ');
+                              if (n.isEmpty()) n = u;
+                              List<String> liste = liens();
+                              liste.add(n + "\t" + u);
+                              enregistrer(liste, u);
+                              nouvellePage();
+                          })
+                          .setNegativeButton("Annuler", null)
+                          .show();
+              }
+
+              private void choisir() {
+                  List<String> liste = liens();
+                  if (liste.isEmpty()) { toast("Aucun lien enregistré"); return; }
+                  new AlertDialog.Builder(this)
+                          .setTitle("Mes liens")
+                          .setItems(noms(liste), (d, i) -> {
+                              enregistrer(liste, adresse(liste.get(i)));
+                              nouvellePage();
+                          })
+                          .show();
+              }
+
+              private void supprimer() {
+                  List<String> liste = liens();
+                  if (liste.isEmpty()) { toast("Aucun lien à supprimer"); return; }
+                  new AlertDialog.Builder(this)
+                          .setTitle("Supprimer quel lien ?")
+                          .setItems(noms(liste), (d, i) -> new AlertDialog.Builder(this)
+                                  .setTitle("Supprimer " + noms(liste)[i] + " ?")
+                                  .setPositiveButton("Supprimer", (d2, w) -> {
+                                      String avant = actif();
+                                      String retire = adresse(liste.remove((int) i));
+                                      enregistrer(liste, avant);
+                                      if (retire.equals(avant)) nouvellePage();
+                                  })
+                                  .setNegativeButton("Annuler", null)
+                                  .show())
+                          .show();
+              }
+
+              private void partager() {
+                  if (actif().isEmpty()) { toast("Aucun lien"); return; }
+                  Intent i = new Intent(Intent.ACTION_SEND);
+                  i.setType("text/plain");
+                  i.putExtra(Intent.EXTRA_TEXT, actif());
+                  startActivity(Intent.createChooser(i, "Partager"));
+              }
+
+              private void ouvrirAilleurs(Uri u) {
+                  try {
+                      startActivity(new Intent(Intent.ACTION_VIEW, u));
+                  } catch (Exception e) {
+                      toast("Aucune application pour ce lien");
+                  }
+              }
+
+              private void toast(String texte) {
+                  Toast.makeText(this, texte, Toast.LENGTH_SHORT).show();
+              }
+
+              private boolean connecte() {
+                  ConnectivityManager cm = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+                  Network n = cm.getActiveNetwork();
+                  if (n == null) return false;
+                  NetworkCapabilities c = cm.getNetworkCapabilities(n);
+                  return c != null && c.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+              }
+
+              private void afficher(String texte) {
+                  web.setVisibility(View.GONE);
+                  message.setText(texte);
+                  message.setVisibility(View.VISIBLE);
+              }
+
+              private void nouvellePage() {
+                  viderHistorique = true;
+                  web.loadUrl("about:blank");
+                  charger();
+              }
+
+              private void charger() {
+                  String url = actif();
+                  if (url.isEmpty()) {
+                      afficher("Aucun lien.\n⚙ puis Ajouter un lien.");
+                  } else if (!connecte()) {
+                      afficher("Pas de connexion Internet.\nConnectez-vous, puis ⚙ et Actualiser.");
+                  } else {
+                      message.setVisibility(View.GONE);
+                      web.setVisibility(View.VISIBLE);
+                      web.loadUrl(url);
+                  }
+              }
+
+              @Override
+              public void onBackPressed() {
+                  if (web.getVisibility() == View.VISIBLE && web.canGoBack()) web.goBack();
+                  else super.onBackPressed();
+              }
+          }
+          EOF
+
+      - name: Compiler
+        run: gradle assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MonLien-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
